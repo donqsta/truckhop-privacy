@@ -39,8 +39,13 @@
   </ul>
   <p>All data transmitted by the Google Mobile Ads SDK is encrypted in transit (HTTPS/TLS). Players in the European Economic Area (EEA), the UK and Switzerland are shown Google's certified User Messaging Platform (UMP) consent dialog on first launch and can review or withdraw consent anytime via the <strong>Privacy</strong> button in the main menu, or reset/delete their Advertising ID in Android Settings (<em>Settings → Privacy → Ads</em>). For details on how Google processes data, see <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from sites or apps that use our services</a>.</p>
 
-  <h2>3. Leaderboard (CrazyGames web version only)</h2>
-  <p>In the CrazyGames web version only (not in the Android app), if you are logged in to your CrazyGames account and finish a run, the game sends a signed CrazyGames authentication token, your run distance, hero ID, and run duration to our Cloudflare Worker leaderboard server. We store a salted one-way hash of your CrazyGames user ID, your public CrazyGames username, best distance (all-time and weekly), and hero ID to display on the public leaderboard, plus a short-lived salted IP hash for rate-limiting. Email <a href="mailto:qfxlab@gmail.com">qfxlab@gmail.com</a> with your CrazyGames username anytime to request deletion of your leaderboard entry.</p>
+  <h2>3. Online Leaderboard (CrazyGames web &amp; Android app)</h2>
+  <p>To display the global and weekly leaderboards, when you finish a qualifying run, the game sends an encrypted request (HTTPS/TLS) containing a signed player token, run distance, hero ID, and run duration to our Cloudflare Worker leaderboard server:</p>
+  <ul>
+    <li><strong>Android app:</strong> Uses an app-scoped pseudonymous player ID (derived from a salted hash of Android's app-scoped identifier / local app storage) and an auto-generated callsign (such as <code>Runner_1234</code>) or optional display nickname that you choose in-game. It never accesses your Google account, email address, or real name.</li>
+    <li><strong>CrazyGames web version:</strong> If you are logged in to CrazyGames, uses your signed CrazyGames authentication token and public CrazyGames username.</li>
+  </ul>
+  <p>Our leaderboard server stores only a salted one-way hash of the player identifier, the public display name, best distance (all-time and weekly), and hero ID, plus a short-lived salted IP hash for rate-limiting and anti-cheat protection. Email <a href="mailto:qfxlab@gmail.com">qfxlab@gmail.com</a> with your display name anytime to request deletion of your leaderboard entry.</p>
 
   <h2>4. Game progress</h2>
   <p>Your game progress (gems, upgrades, unlocked heroes, drones, hoverboards, missions and settings) is stored locally on your device (or in your CrazyGames cloud save on web). Uninstalling the app or clearing app storage deletes local progress.</p>
